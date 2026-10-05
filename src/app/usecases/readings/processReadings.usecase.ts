@@ -80,7 +80,8 @@ export default class ProcessReadingsUseCase {
 
         // Lógica de Detección de Umbrales y Alerta
         if (sensor) {
-            const evaluation = evaluateThreshold(processedValue, sensor.min_value, sensor.max_value, deposit.name, sensor.unit || "");
+            const unit = sensorType === "HC-SR04" ? "%" : (sensor.unit || "");
+            const evaluation = evaluateThreshold(processedValue, sensor.min_value, sensor.max_value, deposit.name, unit);
 
             if (evaluation.isTriggered) {
                 await this.triggerAlert(deposit, sensorType, sensor, evaluation.triggerValue, evaluation.message);

@@ -241,7 +241,8 @@ class ReadingRepositoryMongo {
             for (const bucket of buckets) {
                 if (bucket.readings) {
                     for (const r of bucket.readings) {
-                        const evaluation = (0, threshold_utils_1.evaluateThreshold)(r.value, minVal, maxVal, deposit.name, sensor.unit || "");
+                        const unit = sensor.type === "HC-SR04" ? "%" : (sensor.unit || "");
+                        const evaluation = (0, threshold_utils_1.evaluateThreshold)(r.value, minVal, maxVal, deposit.name, unit);
                         if (evaluation.isTriggered) {
                             const rDate = new Date(r.timestamp);
                             const rTime = rDate.getTime();

@@ -22,15 +22,12 @@ export const evaluateThreshold = (
     // Simplifica la unidad antes de armar el texto
     const unitStr = unit ? ` ${unit}` : '';
 
-    // Mensajes limpios y concisos
-
-
     if (minVal !== undefined && valRounded < minVal) {
         const formattedMin = formatCleanNumber(minVal);
         return {
             isTriggered: true,
             type: "min",
-            message: `${depositName} bajó del mínimo: ${formattedVal} / ${formattedMin}${unitStr}`,
+            message: `${depositName} bajó del mínimo: ${formattedVal}/${formattedMin}${unitStr}`,
             triggerValue: valRounded
         };
     }
@@ -40,7 +37,7 @@ export const evaluateThreshold = (
         return {
             isTriggered: true,
             type: "max",
-            message: `${depositName} superó el máximo: ${formattedVal} / ${formattedMax}${unitStr}`,
+            message: `${depositName} superó el máximo: ${formattedVal}/${formattedMax}${unitStr}`,
             triggerValue: valRounded
         };
     }

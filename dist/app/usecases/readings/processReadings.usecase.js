@@ -67,7 +67,8 @@ class ProcessReadingsUseCase {
         this.realTimeGateway.emitDepositUpdate(deposit.id, dto.deviceIp, dto.topicKey, processedValue);
         // Lógica de Detección de Umbrales y Alerta
         if (sensor) {
-            const evaluation = (0, threshold_utils_1.evaluateThreshold)(processedValue, sensor.min_value, sensor.max_value, deposit.name, sensor.unit || "");
+            const unit = sensorType === "HC-SR04" ? "%" : (sensor.unit || "");
+            const evaluation = (0, threshold_utils_1.evaluateThreshold)(processedValue, sensor.min_value, sensor.max_value, deposit.name, unit);
             if (evaluation.isTriggered) {
                 await this.triggerAlert(deposit, sensorType, sensor, evaluation.triggerValue, evaluation.message);
             }

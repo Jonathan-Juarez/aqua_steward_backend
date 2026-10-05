@@ -293,7 +293,8 @@ export default class ReadingRepositoryMongo implements IReadingRepository {
             for (const bucket of buckets) {
                 if (bucket.readings) {
                     for (const r of bucket.readings) {
-                        const evaluation = evaluateThreshold(r.value, minVal, maxVal, deposit.name, sensor.unit || "");
+                        const unit = sensor.type === "HC-SR04" ? "%" : (sensor.unit || "");
+                        const evaluation = evaluateThreshold(r.value, minVal, maxVal, deposit.name, unit);
 
                         if (evaluation.isTriggered) {
                             const rDate = new Date(r.timestamp);
