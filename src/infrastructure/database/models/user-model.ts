@@ -38,7 +38,7 @@ const UserSchema = new Schema<IUserDoc>({
     assigned_deposits: [{
         role: {
             type: String,
-            enum: ['owner', 'analyst', 'admin', "technician"]
+            enum: ['owner', 'analyst', 'admin']
         },
         deposit_id: {
             type: Schema.Types.ObjectId
